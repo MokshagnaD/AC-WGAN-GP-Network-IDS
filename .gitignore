@@ -1,0 +1,30 @@
+# Local Python environments
+torch-env2/
+venv/
+.venv/
+env/
+
+# Raw / large processed datasets (exceeds GitHub 100 MB limit; place CIC-IDS-2018 CSVs locally)
+processed_final/
+*.csv
+
+# Legacy / scratch model checkpoints
+cGAN_models/
+cGAN_models2/
+ids_models/
+ids_models2/
+models/*_live.pth
+
+# Python caches & logs
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.log
+
+# Editor / OS clutter
+.sixth/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

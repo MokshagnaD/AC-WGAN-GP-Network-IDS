@@ -1,0 +1,35 @@
+================================================================
+AC-WGAN-GP + XGBOOST IDS EVALUATION REPORT
+Generated: 2026-11-26 18:55:02
+================================================================
+
+1. GAN QUALITY
+----------------------------------------
+  Benign       std_ratio=0.942 corr_mae=0.0552 unique=100.0% [GOOD]
+  Bot          std_ratio=1.018 corr_mae=0.1307 unique=98.6% [GOOD]
+  DoS          std_ratio=1.033 corr_mae=0.0883 unique=98.5% [GOOD]
+  GoldenEye    std_ratio=0.977 corr_mae=0.0727 unique=100.0% [GOOD]
+  BruteForce   std_ratio=0.99 corr_mae=0.0855 unique=100.0% [GOOD]
+  DDoS         std_ratio=0.977 corr_mae=0.1378 unique=97.9% [GOOD]
+
+2. HELD-OUT REAL DATA EVALUATION
+----------------------------------------
+  BASELINE   Acc=0.9712 Prec=0.9721 Rec=0.9712 F1=0.9711
+  PROPOSED   Acc=0.9443 Prec=0.9496 Rec=0.9443 F1=0.9439
+
+3. END-TO-END SYNTHETIC EVALUATION (GAN -> XGBOOST)
+----------------------------------------
+  BASELINE   SampleAcc=0.4258 MacroF1=0.4338 BatchAcc=0.5000
+    Benign       -> Benign       sample_acc=98.70% conf=0.9713
+    Bot          -> Benign       sample_acc=31.10% conf=0.3356
+    DoS          -> Benign       sample_acc=10.70% conf=0.0866
+    GoldenEye    -> Benign       sample_acc=25.80% conf=0.2781
+    BruteForce   -> BruteForce   sample_acc=38.20% conf=0.4011
+    DDoS         -> DDoS         sample_acc=51.00% conf=0.4889
+  PROPOSED   SampleAcc=0.9988 MacroF1=0.9988 BatchAcc=1.0000
+    Benign       -> Benign       sample_acc=99.90% conf=0.9938
+    Bot          -> Bot          sample_acc=99.70% conf=0.9956
+    DoS          -> DoS          sample_acc=99.90% conf=0.9863
+    GoldenEye    -> GoldenEye    sample_acc=99.90% conf=0.9972
+    BruteForce   -> BruteForce   sample_acc=100.00% conf=0.9893
+    DDoS         -> DDoS         sample_acc=99.90% conf=0.9985

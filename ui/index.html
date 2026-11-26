@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AC-WGAN-GP + XGBoost IDS | SOC Telemetry &amp; Evaluation Studio</title>
+  <link rel="stylesheet" href="/ui/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">WGAN-IDS</div>
+        <div>
+          <h1>SentinelLab</h1>
+          <p>AC-WGAN-GP + XGBoost</p>
+        </div>
+      </div>
+
+      <nav class="nav-list" role="tablist">
+        <button class="nav-item active" data-tab="overview">
+          <span class="dot"></span> Overview &amp; Metrics
+        </button>
+        <button class="nav-item" data-tab="simulator">
+          <span class="dot"></span> Live Loop Simulator
+        </button>
+        <button class="nav-item" data-tab="inspector">
+          <span class="dot"></span> Flow Inspector
+        </button>
+        <button class="nav-item" data-tab="ganlab">
+          <span class="dot"></span> GAN Quality &amp; Graphs
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="healthPill">
+          <span class="pulse"></span>
+          <span id="healthText">Connecting...</span>
+        </div>
+        <div class="meta-line" id="datasetStatus">Checking local CSVs...</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Overview &amp; Evaluation Metrics</h2>
+          <p class="subtitle" id="pageSubtitle">Real-time intrusion detection benchmarks and synthetic attack modeling</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" id="refreshBtn">Refresh Metrics</button>
+          <button class="btn btn-primary" id="runEvalBtn">Run Evaluation</button>
+        </div>
+      </header>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="kpi-grid" id="kpiGrid">
+          <div class="kpi-card">
+            <span class="kpi-label">Proposed Real Accuracy</span>
+            <strong class="kpi-value" id="kpiRealAcc">--</strong>
+            <span class="kpi-sub" id="kpiRealSub">Held-out 20% stratified split</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Macro F1-Score</span>
+            <strong class="kpi-value" id="kpiMacroF1">--</strong>
+            <span class="kpi-sub" id="kpiF1Sub">Baseline vs Proposed</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Synthetic E2E Accuracy</span>
+            <strong class="kpi-value" id="kpiGanAcc">--</strong>
+            <span class="kpi-sub" id="kpiGanSub">GAN &rarr; XGBoost per-sample</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">GAN Correlation MAE</span>
+            <strong class="kpi-value" id="kpiCorrMae">--</strong>
+            <span class="kpi-sub">Lower indicates closer feature covariance</span>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Baseline vs Proposed (Per-Class Real Accuracy)</h3>
+              <span class="badge">Held-Out Test Set</span>
+            </div>
+            <div id="perClassComparison" class="bars-container"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Confusion Matrix</h3>
+              <select id="cmModelSelect" class="select-sm">
+                <option value="proposed">Proposed WGAN-IDS</option>
+                <option value="baseline">Baseline XGBoost</option>
+              </select>
+            </div>
+            <div id="confusionMatrixWrap" class="cm-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LIVE LOOP SIMULATOR -->
+      <section class="tab-panel" id="tab-simulator">
+        <div class="panel controls-panel">
+          <div class="controls-grid">
+            <label class="field">
+              <span>Target Attack Class</span>
+              <select id="simClass">
+                <option value="cycle">Loop All 6 Classes (Cycle)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>IDS Classifier</span>
+              <select id="simModel">
+                <option value="augmented">Proposed WGAN-IDS (Augmented)</option>
+                <option value="baseline">Baseline XGBoost (Real Only)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Samples / Burst</span>
+              <input id="simSamples" type="number" min="20" max="2000" step="50" value="300" />
+            </label>
+            <label class="field">
+              <span>Loop Interval (ms)</span>
+              <input id="simInterval" type="number" min="250" max="5000" step="250" value="1000" />
+            </label>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="startLoopBtn">Start Continuous Loop</button>
+            <button class="btn btn-danger" id="stopLoopBtn" disabled>Stop Loop</button>
+            <button class="btn btn-secondary" id="singleBurstBtn">Run Single Burst</button>
+            <button class="btn btn-ghost" id="clearLoopBtn">Reset Telemetry</button>
+            <span class="loop-counter" id="loopStatusText">Idle &bull; 0 iterations</span>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Latest Burst Confidence Breakdown</h3>
+              <span class="badge" id="burstVerdictBadge">Waiting</span>
+            </div>
+            <div id="burstProbBars" class="bars-container"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Loop Accuracy Trend</h3>
+              <span class="badge" id="loopAvgAccBadge">Avg: --</span>
+            </div>
+            <canvas id="loopTrendCanvas" width="520" height="220"></canvas>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Generated Flow Telemetry Stream (Denormalized Network Metrics)</h3>
+            <span class="badge">Live Preview</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Target</th>
+                  <th>Predicted</th>
+                  <th>Sample Acc</th>
+                  <th>Diversity (std)</th>
+                  <th>Avg Flow Dur</th>
+                  <th>Avg Pkt Len</th>
+                  <th>Avg Flow Byts/s</th>
+                </tr>
+              </thead>
+              <tbody id="loopLogBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: FLOW INSPECTOR -->
+      <section class="tab-panel" id="tab-inspector">
+        <div class="panel controls-panel">
+          <div class="controls-grid">
+            <label class="field">
+              <span>Preset Class</span>
+              <select id="inspClass"></select>
+            </label>
+            <label class="field">
+              <span>Sample Source</span>
+              <select id="inspSource">
+                <option value="gan">AC-WGAN-GP Synthetic</option>
+                <option value="real">Held-Out Real Flow (if CSVs local)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Classifier</span>
+              <select id="inspModel">
+                <option value="augmented">Proposed WGAN-IDS</option>
+                <option value="baseline">Baseline XGBoost</option>
+              </select>
+            </label>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-secondary" id="loadSampleBtn">Load Sample Flow</button>
+            <button class="btn btn-primary" id="classifyFlowBtn">Classify Flow</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>29 Network Flow Features (Editable Raw Scale)</h3>
+            </div>
+            <div id="featureFormGrid" class="feature-form-grid"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Classification Verdict &amp; Top Z-Score Indicators</h3>
+              <span class="badge" id="inspVerdictBadge">Ready</span>
+            </div>
+            <div id="inspResultBox" class="inspector-result">
+              <p class="muted">Load a sample flow or adjust any feature value, then click <strong>Classify Flow</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: GAN QUALITY & GRAPHS -->
+      <section class="tab-panel" id="tab-ganlab">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Per-Class AC-WGAN-GP Quality Diagnostics</h3>
+            <span class="badge">Std Ratio &bull; Uniqueness &bull; Correlation MAE</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Class</th>
+                  <th>Fake Std</th>
+                  <th>Real Std</th>
+                  <th>Std Ratio</th>
+                  <th>Mean Error</th>
+                  <th>Correlation MAE</th>
+                  <th>Unique %</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="ganQualityBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="graphs-grid" id="graphsGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/ui/app.js"></script>
+</body>
+</html>

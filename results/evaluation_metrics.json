@@ -1,0 +1,377 @@
+{
+  "generated_at": "2026-11-26 18:55:02",
+  "feature_dim": 29,
+  "num_classes": 6,
+  "gan_quality": [
+    {
+      "label_id": 0,
+      "class": "Benign",
+      "fake_std": 0.8559,
+      "real_std": 0.9085,
+      "std_ratio": 0.942,
+      "mean_error": 0.0284,
+      "corr_mae": 0.0552,
+      "unique_pct": 100.0,
+      "quality": "GOOD"
+    },
+    {
+      "label_id": 1,
+      "class": "Bot",
+      "fake_std": 0.2538,
+      "real_std": 0.2492,
+      "std_ratio": 1.018,
+      "mean_error": 0.0089,
+      "corr_mae": 0.1307,
+      "unique_pct": 98.6,
+      "quality": "GOOD"
+    },
+    {
+      "label_id": 2,
+      "class": "DoS",
+      "fake_std": 0.3583,
+      "real_std": 0.3469,
+      "std_ratio": 1.033,
+      "mean_error": 0.0162,
+      "corr_mae": 0.0883,
+      "unique_pct": 98.5,
+      "quality": "GOOD"
+    },
+    {
+      "label_id": 3,
+      "class": "GoldenEye",
+      "fake_std": 0.5957,
+      "real_std": 0.61,
+      "std_ratio": 0.977,
+      "mean_error": 0.0142,
+      "corr_mae": 0.0727,
+      "unique_pct": 100.0,
+      "quality": "GOOD"
+    },
+    {
+      "label_id": 4,
+      "class": "BruteForce",
+      "fake_std": 0.4057,
+      "real_std": 0.4096,
+      "std_ratio": 0.99,
+      "mean_error": 0.0072,
+      "corr_mae": 0.0855,
+      "unique_pct": 100.0,
+      "quality": "GOOD"
+    },
+    {
+      "label_id": 5,
+      "class": "DDoS",
+      "fake_std": 0.3798,
+      "real_std": 0.3888,
+      "std_ratio": 0.977,
+      "mean_error": 0.0193,
+      "corr_mae": 0.1378,
+      "unique_pct": 97.9,
+      "quality": "GOOD"
+    }
+  ],
+  "real_evaluation": {
+    "baseline": {
+      "accuracy": 0.9712,
+      "precision_macro": 0.9721,
+      "recall_macro": 0.9712,
+      "f1_macro": 0.9711,
+      "per_class": {
+        "Benign": {
+          "correct": 15980,
+          "total": 16000,
+          "accuracy": 0.9988
+        },
+        "Bot": {
+          "correct": 15992,
+          "total": 16000,
+          "accuracy": 0.9995
+        },
+        "DoS": {
+          "correct": 13982,
+          "total": 16000,
+          "accuracy": 0.8739
+        },
+        "GoldenEye": {
+          "correct": 16000,
+          "total": 16000,
+          "accuracy": 1.0
+        },
+        "BruteForce": {
+          "correct": 15279,
+          "total": 16000,
+          "accuracy": 0.9549
+        },
+        "DDoS": {
+          "correct": 16000,
+          "total": 16000,
+          "accuracy": 1.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          15980,
+          12,
+          0,
+          0,
+          1,
+          7
+        ],
+        [
+          8,
+          15992,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          13982,
+          0,
+          2017,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          16000,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          716,
+          0,
+          15279,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          16000
+        ]
+      ],
+      "report": "              precision    recall  f1-score   support\n\n      Benign     0.9991    0.9988    0.9989     16000\n         Bot     0.9993    0.9995    0.9994     16000\n         DoS     0.9513    0.8739    0.9109     16000\n   GoldenEye     1.0000    1.0000    1.0000     16000\n  BruteForce     0.8833    0.9549    0.9177     16000\n        DDoS     0.9996    1.0000    0.9998     16000\n\n    accuracy                         0.9712     96000\n   macro avg     0.9721    0.9712    0.9711     96000\nweighted avg     0.9721    0.9712    0.9711     96000\n"
+    },
+    "proposed": {
+      "accuracy": 0.9443,
+      "precision_macro": 0.9496,
+      "recall_macro": 0.9443,
+      "f1_macro": 0.9439,
+      "per_class": {
+        "Benign": {
+          "correct": 15282,
+          "total": 16000,
+          "accuracy": 0.9551
+        },
+        "Bot": {
+          "correct": 15282,
+          "total": 16000,
+          "accuracy": 0.9551
+        },
+        "DoS": {
+          "correct": 12244,
+          "total": 16000,
+          "accuracy": 0.7652
+        },
+        "GoldenEye": {
+          "correct": 15997,
+          "total": 16000,
+          "accuracy": 0.9998
+        },
+        "BruteForce": {
+          "correct": 15846,
+          "total": 16000,
+          "accuracy": 0.9904
+        },
+        "DDoS": {
+          "correct": 16000,
+          "total": 16000,
+          "accuracy": 1.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          15282,
+          18,
+          267,
+          293,
+          119,
+          21
+        ],
+        [
+          15,
+          15282,
+          703,
+          0,
+          0,
+          0
+        ],
+        [
+          34,
+          0,
+          12244,
+          2,
+          3720,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          15997,
+          0,
+          0
+        ],
+        [
+          136,
+          0,
+          18,
+          0,
+          15846,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          16000
+        ]
+      ],
+      "report": "              precision    recall  f1-score   support\n\n      Benign     0.9880    0.9551    0.9713     16000\n         Bot     0.9988    0.9551    0.9765     16000\n         DoS     0.9251    0.7652    0.8376     16000\n   GoldenEye     0.9819    0.9998    0.9908     16000\n  BruteForce     0.8050    0.9904    0.8881     16000\n        DDoS     0.9987    1.0000    0.9993     16000\n\n    accuracy                         0.9443     96000\n   macro avg     0.9496    0.9443    0.9439     96000\nweighted avg     0.9496    0.9443    0.9439     96000\n"
+    }
+  },
+  "end_to_end": {
+    "baseline": {
+      "overall_sample_accuracy": 0.4258,
+      "macro_f1": 0.4338,
+      "batch_match_accuracy": 0.5,
+      "per_class": [
+        {
+          "label_id": 0,
+          "class": "Benign",
+          "sample_accuracy": 0.987,
+          "batch_pred_class": "Benign",
+          "batch_pred_prob": 0.9713,
+          "target_class_prob": 0.9713,
+          "match": true
+        },
+        {
+          "label_id": 1,
+          "class": "Bot",
+          "sample_accuracy": 0.311,
+          "batch_pred_class": "Benign",
+          "batch_pred_prob": 0.6442,
+          "target_class_prob": 0.3356,
+          "match": false
+        },
+        {
+          "label_id": 2,
+          "class": "DoS",
+          "sample_accuracy": 0.107,
+          "batch_pred_class": "Benign",
+          "batch_pred_prob": 0.7394,
+          "target_class_prob": 0.0866,
+          "match": false
+        },
+        {
+          "label_id": 3,
+          "class": "GoldenEye",
+          "sample_accuracy": 0.258,
+          "batch_pred_class": "Benign",
+          "batch_pred_prob": 0.6954,
+          "target_class_prob": 0.2781,
+          "match": false
+        },
+        {
+          "label_id": 4,
+          "class": "BruteForce",
+          "sample_accuracy": 0.382,
+          "batch_pred_class": "BruteForce",
+          "batch_pred_prob": 0.4011,
+          "target_class_prob": 0.4011,
+          "match": true
+        },
+        {
+          "label_id": 5,
+          "class": "DDoS",
+          "sample_accuracy": 0.51,
+          "batch_pred_class": "DDoS",
+          "batch_pred_prob": 0.4889,
+          "target_class_prob": 0.4889,
+          "match": true
+        }
+      ]
+    },
+    "proposed": {
+      "overall_sample_accuracy": 0.9988,
+      "macro_f1": 0.9988,
+      "batch_match_accuracy": 1.0,
+      "per_class": [
+        {
+          "label_id": 0,
+          "class": "Benign",
+          "sample_accuracy": 0.999,
+          "batch_pred_class": "Benign",
+          "batch_pred_prob": 0.9938,
+          "target_class_prob": 0.9938,
+          "match": true
+        },
+        {
+          "label_id": 1,
+          "class": "Bot",
+          "sample_accuracy": 0.997,
+          "batch_pred_class": "Bot",
+          "batch_pred_prob": 0.9956,
+          "target_class_prob": 0.9956,
+          "match": true
+        },
+        {
+          "label_id": 2,
+          "class": "DoS",
+          "sample_accuracy": 0.999,
+          "batch_pred_class": "DoS",
+          "batch_pred_prob": 0.9863,
+          "target_class_prob": 0.9863,
+          "match": true
+        },
+        {
+          "label_id": 3,
+          "class": "GoldenEye",
+          "sample_accuracy": 0.999,
+          "batch_pred_class": "GoldenEye",
+          "batch_pred_prob": 0.9972,
+          "target_class_prob": 0.9972,
+          "match": true
+        },
+        {
+          "label_id": 4,
+          "class": "BruteForce",
+          "sample_accuracy": 1.0,
+          "batch_pred_class": "BruteForce",
+          "batch_pred_prob": 0.9893,
+          "target_class_prob": 0.9893,
+          "match": true
+        },
+        {
+          "label_id": 5,
+          "class": "DDoS",
+          "sample_accuracy": 0.999,
+          "batch_pred_class": "DDoS",
+          "batch_pred_prob": 0.9985,
+          "target_class_prob": 0.9985,
+          "match": true
+        }
+      ]
+    }
+  }
+}
